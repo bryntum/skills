@@ -43,7 +43,7 @@ const
         'expand', 'beforecollapse', 'beforeexpand', 'activate', 'deactivate', 'move', 'titlechange', 'hiddenchange',
         'disabledchange', 'widthchange', 'heightchange'
     ]),
-    // Ext JS calendar names mapped to Calendar features (bryntum-extjs-migration skill, api-mapping.md). Plain renames
+    // Ext JS calendar names mapped to Calendar features. Plain renames
     // would go in a `configAliases` map, the Calendar has none
     featureAliases    = {
         eventEditor : 'eventEdit',

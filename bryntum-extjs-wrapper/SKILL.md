@@ -120,6 +120,7 @@ checkbox bound to a Bryntum config) in `references/wrapper-rules.md`. A Modern i
 
 ## Gotchas
 
+- **Comments.** Generated code must not mention this skill, other skills or their reference files.
 - **No two-way binding.** Ext `publishes`/`twoWayBindable` need Ext configs. Push changes back from a relayed event,
   e.g. `activeitemchange : cmp => vm.set('mode', cmp.getMode())`.
 - **The widget exists only after first paint.** Wire stores and listeners in `widgetcreate`, not in
