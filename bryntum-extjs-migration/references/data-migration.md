@@ -32,7 +32,8 @@ both counts in the report.
 | Sch/Gnt model subclasses (`Sch.model.Event`, `Gnt.model.Task`) | `EventModel`, `ResourceModel`, `TaskModel`, `DependencyModel`, `AssignmentModel`, `CalendarModel` | G-S, G-G |
 
 Leave the `id` field untyped, even when Ext declared `{ name : 'Id', type : 'int' }`; JSON numeric ids stay numbers
-anyway (8.0.0, until bryntum/bryntum#14232 is fixed: a typed `id` makes a grouped store return wrong record counts).
+anyway. On 8.0.0 to 8.0.2 this is required, not just tidier: a typed `id` makes a grouped store return wrong record
+counts (bryntum/bryntum#14232, fixed in 8.0.3).
 
 After a `dataSource` mapping the record has only the Bryntum field: `fwa.get('scheduledCrewId')` is `undefined`, read
 `resourceId` (a ported "crew mismatch" check silently never fired). The source key is not a property of the record.

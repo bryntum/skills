@@ -236,8 +236,12 @@ features the Ext app didn't have.
 - Setting `eventEdit`/`taskEdit` to `false` also removes the `beforeEventEdit` hook. For a custom dialog of your own,
   keep the feature enabled and return `false` from the hook (`bryntum-editor`). To only customize the built-in editor, configure
   `eventEdit`, and at the Enterprise tier also set `taskEdit : false` (`references/products/scheduler.md`).
-- 8.0.0, until bryntum/bryntum#14230 is fixed: a function `field` in `groupers`, `addGrouper()` or `group({ field : fn })`
-  throws `field.indexOf is not a function`, and `store.group(fn)` silently groups nothing. Group on a calculated field.
+- 8.0.0 to 8.0.2 (bryntum/bryntum#14230, fixed in 8.0.3): a function `field` in `groupers`, `addGrouper()` or
+  `group({ field : fn })` throws `field.indexOf is not a function`, and `store.group(fn)` silently groups nothing.
+  Group on a calculated field.
+- 8.0.0 to 8.0.2 (bryntum/bryntum#14232, fixed in 8.0.3): a grouped store whose model types the `id` field
+  (`type : 'int'` / `'number'`) returns wrong record and group counts. Leave the `id` field untyped, see
+  `references/data-migration.md`.
 - `grid.disabled = true` neither greys the grid nor stops a row click selecting (8.0.1, bryntum/bryntum#14249; `api-mapping.md` §7): use
   `'inert'` to lock a list while a form is dirty.
 - A Scheduler-owned feature used in a Gantt (`pan`, `timeRanges` for `showTodayLine`) throws `Invalid type name` until the
