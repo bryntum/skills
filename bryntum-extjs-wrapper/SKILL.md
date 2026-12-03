@@ -4,9 +4,11 @@ description: >
   Write an Ext JS component (Modern or Classic toolkit) that wraps any Bryntum widget (Grid, Scheduler, Gantt,
   Calendar, TaskBoard, or any Widget subclass) so an Ext JS app uses it like a native Ext component: `xtype`, Ext
   configs, `getXxx()`/`setXxx()`, ViewModel `bind`, Ext `listeners` and ViewController methods. The generated class
-  is self-contained and introspects the Bryntum class instead of hardcoding a property list. Use when embedding
-  Bryntum inside an Ext JS application, on "Bryntum in Ext JS", "Ext JS wrapper for Scheduler/Gantt/Calendar",
-  "xtype for Bryntum", "Ext.define a Bryntum panel", or when a hand-written Ext wrapper (`exportedProperties`,
+  is self-contained and introspects the Bryntum class instead of hardcoding a property list. Use when the app keeps
+  Ext JS (the common case) and a Bryntum widget is embedded in it or replaces an old Ext widget (Ext grid, `Sch.*`,
+  `Gnt.*`, Ext calendar); to remove Ext JS altogether use `bryntum-extjs-migration`. Trigger on "Bryntum in Ext JS",
+  "Ext JS wrapper for Scheduler/Gantt/Calendar", "replace our Ext grid with Bryntum but keep Ext", "xtype for
+  Bryntum", "Ext.define a Bryntum panel", or when a hand-written Ext wrapper (`exportedProperties`,
   `createPropertyProxy`) needs to expose more configs. Use alongside the `bryntum` skill.
 metadata:
   tags: bryntum, extjs, sencha, wrapper, integration, scheduler, gantt, grid, calendar, taskboard

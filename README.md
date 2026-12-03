@@ -48,11 +48,11 @@ Customizing the built-in event/task editor — which editor each tier uses (`eve
 
 ### `bryntum-extjs-migration`
 
-Migrating Ext JS apps to Bryntum 8 or 7.x (vanilla JS, React, Angular or Vue): legacy Ext Scheduler / Gantt (`Sch.*`, `Gnt.*`), Bryntum inside an Ext shell, and plain Ext grids and tree grids. Covers Ext → Bryntum API mappings, data migration and verification, plus the Ext idioms that fail silently in Bryntum code (`store.first()`, `down()`, `xtype`, `dataIndex`, `Ext.*`).
+Migrating Ext JS apps fully off Ext JS to Bryntum 8 or 7.x (vanilla JS, React, Angular or Vue): legacy Ext Scheduler / Gantt (`Sch.*`, `Gnt.*`), existing Bryntum widgets whose Ext shell is to be removed, and plain Ext grids and tree grids. To keep Ext JS and embed a Bryntum widget, use `bryntum-extjs-wrapper`. Covers Ext → Bryntum API mappings, data migration and verification, plus the Ext idioms that fail silently in Bryntum code (`store.first()`, `down()`, `xtype`, `dataIndex`, `Ext.*`).
 
 ### `bryntum-extjs-wrapper`
 
-Embedding a Bryntum widget inside an Ext JS app that stays on Ext JS (Modern or Classic toolkit): generates a self-contained `Ext.define` component that adopts the Ext element as the widget's element, discovers the Bryntum configs and properties at runtime (`$meta.configs` + prototype setters) instead of a hardcoded list, gives each a `getXxx()`/`setXxx()` for Ext configs and ViewModel `bind`, lets Ext win name clashes (Bryntum values go in `widgetConfig`), maps Ext JS names to Bryntum ones, relays Bryntum events as Ext events and handles sizing and destroy. To remove Ext JS altogether use `bryntum-extjs-migration`.
+Embedding a Bryntum widget inside an Ext JS app that stays on Ext JS (Modern or Classic toolkit), the common case and the easiest path off an old Ext widget: generates a self-contained `Ext.define` component that adopts the Ext element as the widget's element, discovers the Bryntum configs and properties at runtime (`$meta.configs` + prototype setters) instead of a hardcoded list, gives each a `getXxx()`/`setXxx()` for Ext configs and ViewModel `bind`, lets Ext win name clashes (Bryntum values go in `widgetConfig`), maps Ext JS names to Bryntum ones, relays Bryntum events as Ext events and handles sizing and destroy. To remove Ext JS altogether use `bryntum-extjs-migration`.
 
 ### `bryntum-features`
 

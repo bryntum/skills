@@ -31,7 +31,7 @@ models → app logic → extras → styling.
 - **Bryntum:** 8.x | 7.x (`<exact version>`), tier community | core | enterprise (chosen by: user | license | default), exact package names (`@bryntum/<product>-community`, `-core` for the Core tier, `-enterprise`)
 - **License:** key registered | trial (Core or Enterprise tier, 14 days) | none needed (Community tier) | install blocked — verification blocked
 - **Target:** <vanilla + Vite | React | Angular | Vue 3>, <TypeScript | JavaScript>
-- **Approach:** big-bang | incremental (phase 1: Bryntum inside Ext shell; phase 2: shell removed)
+- **Approach:** big-bang | incremental (phase 1: Bryntum inside Ext shell via `bryntum-extjs-wrapper`; phase 2: shell removed)
 - **Source:** <path>, Ext JS <version> <Classic|Modern>, type <A|B|C> per screen
 - **Data strategy:** field mapping | data conversion — <why>
 - **Summary:** <n> items: <n> mapped, <n> changed, <n> unmapped
