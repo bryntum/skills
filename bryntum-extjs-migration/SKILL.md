@@ -1,14 +1,14 @@
 ---
 name: bryntum-extjs-migration
 description: >
-  Migrate an Ext JS application to Bryntum 8 (or 7.x) — legacy Ext Scheduler / Gantt (`Sch.*`, `Gnt.*`),
-  Bryntum components wrapped in an Ext JS shell, or plain Ext grids and tree grids
-  (`Ext.grid.Panel`, `Ext.tree.Panel`), Ext calendars (`Extensible.calendar.*`) and hand-built Ext boards
-  (kanban) — targeting vanilla JS, React, Angular, or Vue. Use alongside
-  the `bryntum` skill. Trigger on phrases like "migrate from Ext JS", "port our Ext app", "replace
-  Sencha", "Ext JS end of life", "Sch.panel", "Gnt.panel", "Ext.grid.Panel to Bryntum", or any
-  Ext JS codebase being moved to Bryntum. Also use it whenever Ext JS habits appear in Bryntum code
-  (`store.first()`, `component.down()`, `store.get(id)`, `Ext.getCmp`, `Ext.create`, `xtype`,
+  Port an Ext JS application fully off Ext JS to Bryntum 8 (or 7.x), removing Ext altogether — legacy Ext
+  Scheduler / Gantt (`Sch.*`, `Gnt.*`), existing Bryntum widgets in an Ext JS shell whose shell is to be removed, or
+  plain Ext grids and tree grids (`Ext.grid.Panel`, `Ext.tree.Panel`), Ext calendars (`Extensible.calendar.*`) and
+  hand-built Ext boards (kanban) — targeting vanilla JS, React, Angular, or Vue. To keep the Ext JS app and embed a
+  Bryntum widget in it, use `bryntum-extjs-wrapper` instead. Use alongside the `bryntum` skill. Trigger on phrases
+  like "migrate off Ext JS", "migrate from Ext JS", "remove Ext JS", "port our Ext app to React", "replace Sencha",
+  "Ext JS end of life", "Sch.panel", "Gnt.panel", or any Ext JS codebase being moved off Ext to Bryntum. Also use it whenever Ext JS
+  habits appear in Bryntum code (`store.first()`, `component.down()`, `store.get(id)`, `Ext.getCmp`, `Ext.create`, `xtype`,
   `dataIndex`, `renderTo`, `Ext.Msg`, `Ext.Ajax`, `Ext.define`, `grid.getStore()`, `getSelectionModel()`, `store.sync()`) or the
   user mentions an Ext JS / Sencha background.
 metadata:
@@ -19,6 +19,12 @@ metadata:
 
 Turns an Ext JS app (Classic or Modern) into a Bryntum app with no Ext left. For an incremental path, the Ext
 components are replaced first and the Ext shell is removed afterwards.
+
+**Keeping Ext JS? Use `bryntum-extjs-wrapper`.** Most teams keep their Ext JS app and replace only the old widget
+(Ext grid, `Sch.*`/`Gnt.*` panel, Ext calendar) with a Bryntum one wrapped as a native Ext component (`xtype`, Ext
+configs, `bind`, `listeners`). That is the easiest path and it is the `bryntum-extjs-wrapper` skill (if it isn't
+installed: `https://raw.githubusercontent.com/bryntum/skills/refs/heads/main/bryntum-extjs-wrapper/SKILL.md`). This
+skill is for the full migration away from Ext JS.
 
 **Version.** The target is Bryntum **8.0**: tiered packages (`@bryntum/<product>-<tier>`, tier = `community`,
 `core` or `enterprise`) on public npm. Pick the branch with the version check in the base `bryntum` skill. Every
@@ -109,11 +115,11 @@ Ask the user about anything they haven't already told you, and record the answer
   project use `npm view <pkg> version --@bryntum:registry=https://registry.npmjs.org/`. If the package can't be
   installed, do the work that doesn't need it and mark verification as blocked.
 - **Target stack**: vanilla + Vite (closest to Ext's config-object style), React, Angular or Vue, in TS or JS.
-- **Big-bang or incremental.** Incremental means Bryntum widgets run inside the Ext shell for a while, with the
-  Bryntum build loaded next to Ext (`references/patterns.md` §11). 8.0 ships **no prebuilt UMD bundle**: load ES
-  modules (`<script type="module">`) or build your own UMD bundle with webpack
-  (`gettingstarted/build-umd.md`, which still publishes the `bryntum.<product>` global). Confirm the team accepts that
-  interim state.
+- **Big-bang or incremental.** Incremental means Bryntum widgets run inside the Ext shell for a while, wrapped as Ext
+  components with the `bryntum-extjs-wrapper` skill, with the Bryntum build loaded next to Ext
+  (`references/patterns.md` §11). 8.0 ships **no prebuilt UMD bundle**: load ES modules (`<script type="module">`) or
+  build your own UMD bundle with webpack (`gettingstarted/build-umd.md`, which still publishes the `bryntum.<product>`
+  global). Confirm the team accepts that interim state.
 - **Backend**: keep the server's JSON shape and map the fields, or change the data to Bryntum's shape.
 - **Scope**: the whole app or named screens. For a large app, migrate one screen end to end as a pilot.
 
@@ -127,7 +133,7 @@ references already answer. Always read `references/api-mapping.md` (§0 tiers an
 | Type | How to tell | What changes |
 |---|---|---|
 | **A. Legacy Ext Scheduler / Gantt / Calendar / TaskBoard** | `Sch.*`, `Gnt.*`, `Cal.*`, `Kanban.*`, `ptype` plugins, PascalCase data (`StartDate`) | Everything: shell, configs, plugins, columns, renderers, **data** |
-| **B. Bryntum embedded in Ext** | `bryntum.<product>.*` globals or wrappers, an Ext panel around a Bryntum widget, camelCase data | Only the Ext shell. Copy the Bryntum configs inside and re-check them against the target version's defaults. The data usually copies as is. If that Bryntum code is 7.x or older, the screen also needs the 7.x → 8.x hop (package renames, tiers, imports, Scheduler Pro → Scheduler): do it with `bryntum-migrate` |
+| **B. Bryntum embedded in Ext** | `bryntum.<product>.*` globals or wrappers, an Ext panel around a Bryntum widget, camelCase data | Only the Ext shell. Copy the Bryntum configs inside and re-check them against the target version's defaults. The data usually copies as is. If that Bryntum code is 7.x or older, the screen also needs the 7.x → 8.x hop (package renames, tiers, imports, Scheduler Pro → Scheduler): do it with `bryntum-migrate`. To keep the shell and only rework the Ext wrapper, use `bryntum-extjs-wrapper` |
 | **C. Plain Ext components** | `Ext.grid.Panel`, `Ext.tree.Panel`, `Ext.view.View` / dataviews, `Ext.dd.*`, no Bryntum | `Grid` / `TreeGrid` (`references/products/grid.md`), or a `TaskBoard` for a hand-built board (`references/products/taskboard.md`). Other Ext UI maps to the framework or to Bryntum widgets |
 
 - **Judge by what the code does, not by the repo or class name.** Real cases: a repo called "Kanban" that was a marketing

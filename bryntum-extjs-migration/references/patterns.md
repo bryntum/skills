@@ -268,39 +268,19 @@ Wrapper details that cost time:
 
 ## 11. Incremental path: Bryntum inside the Ext shell
 
-Only when the team accepted an interim state (`SKILL.md`, "Before starting"). Replace the Ext/Sch/Gnt component with a thin
-`Ext.Component` that owns one Bryntum widget, and keep the Bryntum config modern (no legacy translation layer):
+Only when the team accepted an interim state (`SKILL.md`, "Before starting"). Replace the Ext/Sch/Gnt component with a
+Bryntum widget wrapped as an Ext component, and keep the Bryntum config modern (no legacy translation layer). Build the
+wrapper with the `bryntum-extjs-wrapper` skill (Modern and Classic, sizing, Ext configs, `bind`, event relay, destroy);
+don't hand-write one here. What matters for running both side by side:
 
-```js
-Ext.define('Bryntum.wrapper.Scheduler', {
-    extend : 'Ext.Component',
-    alias  : 'widget.bryntum-scheduler',
-    config : { bryntumConfig : null },
-
-    afterRender() {
-        this.callParent(arguments);
-        this.bryntumWidget = new bryntum.scheduler.Scheduler(
-            Ext.apply({ appendTo : this.el.dom }, this.getBryntumConfig())
-        );
-    },
-    onDestroy() {
-        this.bryntumWidget?.destroy();
-        this.bryntumWidget = null;
-        this.callParent(arguments);
-    }
-});
-```
-
-- **Loading Bryntum next to Ext (8.0).** There is no prebuilt `*.umd.js`. Either load the package as an ES module and
-  publish what Ext code needs on `window` (for example `window.bryntum.scheduler = scheduler`), or
-  build a UMD bundle yourself (the product's `gettingstarted/build-umd.md`: webpack, publishes the `bryntum.<product>`
-  global). Class access such as `bryntum.scheduler.Scheduler` only works with the second route or your own global.
-  7.x ships `build/<product>.umd.js` (`v7.md`).
+- **Loading Bryntum next to Ext (8.0).** There is no prebuilt `*.umd.js`. The wrapper module imports the Bryntum class
+  from the ES module build and the app loads as `<script type="module">` after the Ext script. If Ext code outside the
+  wrapper needs Bryntum classes, publish them on `window` yourself, or build a UMD bundle (the product's
+  `gettingstarted/build-umd.md`: webpack, publishes the `bryntum.<product>` global). 7.x ships `build/<product>.umd.js`
+  (`v7.md`).
 - **CSS coexistence.** Load the Bryntum sheets (structural + one theme + Font Awesome, base skill "CSS setup") next to the
-  Ext theme. Bryntum rules are scoped under `.b-widget`. If layout breaks, wrap the widget in `position : relative;
-  overflow : hidden`. Tooltip/popup stacking: adjust `z-index` rather than patching either library.
-- **Resizing.** Bryntum observes its own size; if the Ext layout doesn't give the wrapper a height, the widget falls back
-  to `minHeight`. Give the Ext item `flex` or `height`.
+  Ext theme; they don't collide (`x-` vs `b-`). Tooltip/popup stacking: adjust `z-index` rather than patching either
+  library.
 - **Stores.** Prefer separate stores: the Bryntum project loads from the same endpoints the Ext stores use. A one-way copy
   from an Ext store (`store.getRange().map(r => r.getData())`) into the project is acceptable for read-only data; two-way
   sync is not worth it. Count records on both sides.
