@@ -122,13 +122,15 @@ onBoxReady() {
 
 ### Classic page and entry module skeleton
 
+Point the `<ext>` paths at the app's own Ext JS build.
+
 ```html
-<link rel="stylesheet" href="https://bryntum.com/demos/extjs-7.4.0/build/classic/theme-triton/resources/theme-triton-all.css">
+<link rel="stylesheet" href="<ext>/build/classic/theme-triton/resources/theme-triton-all.css">
 <link rel="stylesheet" href="../../build/fontawesome/css/fontawesome.css">
 <link rel="stylesheet" href="../../build/fontawesome/css/solid.css">
 <link rel="stylesheet" href="../../build/gantt.css">
 <link rel="stylesheet" href="../../build/visby.css" data-bryntum-theme>
-<script src="https://bryntum.com/demos/extjs-7.4.0/build/ext-all-debug.js"></script>
+<script src="<ext>/build/ext-all-debug.js"></script>
 <!-- in <body> -->
 <script type="module" src="app.js"></script>
 ```

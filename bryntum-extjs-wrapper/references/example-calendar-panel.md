@@ -51,7 +51,10 @@ const
     },
     // String values of these keys name a ViewController method (`eventRenderer : 'renderEvent'`)
     callbackKeyRe     = /(Renderer|renderer|Fn|Template|Tpl|Handler|handler)$/,
-    dataKeyRe         = /(data|Data|store|Store|project|crudManager)$/,
+    // Stores and inline record data are not walked, so records are not copied. Not `columns`: Grid column renderers
+    // can name ViewController methods
+    dataKeyRe         = new RegExp('(data|Data|store|Store|project|crudManager)$|' +
+        '^(events|resources|assignments|dependencies|timeRanges|resourceTimeRanges|tasks|calendars)$'),
     identifierRe      = /^[A-Za-z_$][\w$]*$/,
     isPlainObject     = value => value !== null && typeof value === 'object' && value.constructor === Object,
     isExtOwned        = name => {
@@ -78,6 +81,10 @@ for (const name of names) {
         (isExtOwned(name) ? clashes : exposed).push(name);
     }
 }
+
+// Constructor lookups; the array is what `bryntumProperties` exposes
+const exposedSet = new Set(exposed);
+
 for (const alias in featureAliases) {
     if (names.has(alias) || isExtOwned(alias)) {
         delete featureAliases[alias];
@@ -93,10 +100,6 @@ const body = {
     extend : 'Ext.Panel',
     xtype  : 'calendarpanel',
     cls    : 'bryntum-calendar',
-
-    // Calendar defaults for every instance, declared like any Ext class-body default. `tier` is only needed to run a
-    // package at a lower tier than its own (this demo ships in the Core tier); remove it otherwise
-    tier : 'core',
 
     /**
      * Calendar names exposed as getXxx/setXxx and Ext configs
@@ -123,13 +126,13 @@ const body = {
             }
         }
 
-        config.widgetConfig && Ext.merge(pending, config.widgetConfig);
+        config.widgetConfig && Object.assign(pending, config.widgetConfig);
 
         for (const key in config) {
             if (key === 'widgetConfig') {
                 continue;
             }
-            if (exposed.includes(key)) {
+            if (exposedSet.has(key)) {
                 pending[key] = config[key];
             }
             else if (featureAliases[key]) {
@@ -170,6 +173,9 @@ const body = {
      * @private
      */
     resolveCallbacks(key, value) {
+        if (key && dataKeyRe.test(key)) {
+            return value;
+        }
         if (typeof value === 'string') {
             return key && callbackKeyRe.test(key) && identifierRe.test(value)
                 ? (...args) => Ext.callback(value, null, args, 0, this)
@@ -178,7 +184,7 @@ const body = {
         if (Array.isArray(value)) {
             return value.map(item => this.resolveCallbacks(null, item));
         }
-        if (isPlainObject(value) && !(key && dataKeyRe.test(key))) {
+        if (isPlainObject(value)) {
             const result = {};
 
             for (const k in value) {
@@ -307,7 +313,8 @@ Ext.define('Bryntum.CalendarPanel', body);
 ## Page and entry module skeleton
 
 `index.html`: Ext JS as a classic script with its theme, Bryntum CSS (product, theme, Font Awesome), then the app as
-a module. Paths assume the page sits two levels below the product folder, next to `build/`:
+a module. Point the `<ext>` paths at the app's own Ext JS build. Bryntum paths assume the page sits two levels below
+the product folder, next to `build/`:
 
 ```html
 <!DOCTYPE html>
@@ -315,12 +322,12 @@ a module. Paths assume the page sits two levels below the product folder, next t
 <head>
     <meta charset="UTF-8">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="https://bryntum.com/demos/extjs-7.4.0/build/modern/theme-material/resources/theme-material-all-debug.css">
+    <link rel="stylesheet" href="<ext>/build/modern/theme-material/resources/theme-material-all-debug.css">
     <link rel="stylesheet" href="../../build/fontawesome/css/fontawesome.css">
     <link rel="stylesheet" href="../../build/fontawesome/css/solid.css">
     <link rel="stylesheet" href="../../build/calendar.css">
     <link rel="stylesheet" href="../../build/visby.css" data-bryntum-theme>
-    <script src="https://bryntum.com/demos/extjs-7.4.0/build/ext-modern-all-debug.js"></script>
+    <script src="<ext>/build/ext-modern-all-debug.js"></script>
 </head>
 <body>
     <script type="module" src="app.js"></script>

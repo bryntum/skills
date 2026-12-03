@@ -82,7 +82,9 @@ hardcoded list of exported configs: the configs are discovered from the Bryntum 
 9. **ViewController callbacks.** Before creating the widget, and in setters, replace string values of keys ending in
    `Renderer`, `renderer`, `Fn`, `Template`, `Tpl`, `Handler`, `handler` that are plain identifiers with
    `(...args) => Ext.callback(name, null, args, 0, cmp)`, walking nested objects and arrays (`modeDefaults`,
-   `columns`) but not data keys (`*data`, `*Store`, `project`, `crudManager`). Leave `'up.x'` strings to Bryntum.
+   `columns`) but not data keys (`*data`, `*Store`, `project`, `crudManager`, and inline data such as `events`,
+   `resources`, `assignments`, `dependencies`, `timeRanges`, `tasks`), so records are not copied. Leave `'up.x'`
+   strings to Bryntum.
 10. **Destroy.** Override `destroy`: destroy the Bryntum widget first (its DOM still exists, and Bryntum restores the
     element's original classes and styles), then call `extProto.destroy`.
 11. **Ext compat, once.** Delete `transitionend`, `animationstart` and `animationend` from
@@ -96,8 +98,8 @@ hardcoded list of exported configs: the configs are discovered from the Bryntum 
 Load Ext JS with a classic `<script>` (`ext-modern-all-debug.js` for Modern, `ext-all-debug.js` for Classic) and its
 theme CSS, then the Bryntum CSS, and the app as `<script type="module">`. The entry module imports the wrapper module
 before `Ext.application` runs, so `requires : ['Bryntum.CalendarPanel']` does not make `Ext.Loader` fetch anything.
-Skeletons with URLs: Modern in `references/example-calendar-panel.md`, Classic (Viewport, border layout, `tbar`
-checkbox bound to a Bryntum config) in `references/wrapper-rules.md`. A Modern item:
+Page skeletons (`<ext>` is the app's own Ext JS build): Modern in `references/example-calendar-panel.md`, Classic
+(Viewport, border layout, `tbar` checkbox bound to a Bryntum config) in `references/wrapper-rules.md`. A Modern item:
 
 ```javascript
 {
